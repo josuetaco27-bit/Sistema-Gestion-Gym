@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: gymsystem-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gymsystem_user
+      POSTGRES_PASSWORD: gymsystem_local_2026
+      POSTGRES_DB: gymsystem_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - gymsystem_data:/var/lib/postgresql/data
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./backend/database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gymsystem_user -d gymsystem_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gymsystem-api
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env.docker
+    environment:
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  gymsystem_data:
