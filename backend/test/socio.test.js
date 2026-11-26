@@ -1,11 +1,9 @@
-import { describe, it } from 'node:test';
-import assert from 'node:assert/strict';
+import { describe, it, expect } from '@jest/globals';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Asegurar variables de entorno mínimas para el entorno de CI
 process.env.PORT = process.env.PORT || '3000';
 process.env.DB_HOST = process.env.DB_HOST || 'localhost';
 process.env.DB_PORT = process.env.DB_PORT || '5432';
@@ -20,17 +18,13 @@ const { default: app } = await import('../src/app.js');
 
 describe('Pruebas Automatizadas - GymSystem API (Clean Architecture & SDD)', () => {
   it('Debe validar correctamente la estructura de un DNI de 8 dígitos', () => {
-    const dniValido = '71234567';
-    const dniInvalido = '123';
-    assert.match(dniValido, /^\d{8}$/);
-    assert.doesNotMatch(dniInvalido, /^\d{8}$/);
+    expect('71234567').toMatch(/^\d{8}$/);
+    expect('123').not.toMatch(/^\d{8}$/);
   });
 
   it('Debe contar con el contrato OpenAPI 3.0 en el repositorio (SDD)', () => {
     const specPath = path.resolve(__dirname, '../docs/openapi.yaml');
-    const altSpecPath = path.resolve(__dirname, '../openapi.yaml');
-    const exists = fs.existsSync(specPath) || fs.existsSync(altSpecPath);
-    assert.equal(exists, true, 'El archivo openapi.yaml debe existir para SDD');
+    expect(fs.existsSync(specPath)).toBe(true);
   });
 
   it('Debe exponer la especificación OpenAPI en /api-docs/ con código 200', async () => {
@@ -44,7 +38,7 @@ describe('Pruebas Automatizadas - GymSystem API (Clean Architecture & SDD)', () 
           resolve(res.statusCode);
         }).on('error', reject);
       });
-      assert.equal(statusCode, 200);
+      expect(statusCode).toBe(200);
     } finally {
       server.close();
     }
@@ -75,7 +69,7 @@ describe('Pruebas Automatizadas - GymSystem API (Clean Architecture & SDD)', () 
         req.write(payload);
         req.end();
       });
-      assert.equal(statusCode, 400);
+      expect(statusCode).toBe(400);
     } finally {
       server.close();
     }
