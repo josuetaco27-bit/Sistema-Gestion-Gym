@@ -1,0 +1,358 @@
+openapi: 3.0.3
+info:
+  title: GymSystem API - Sistema de Gestión de Gimnasio
+  version: 1.0.0
+  description: >
+    Especificación OpenAPI 3.0 (SDD) para el Sistema de Gestión de Gimnasio.
+    Arquitectura: Monolito Modular + Clean Architecture (Node.js, Express 5, PostgreSQL).
+servers:
+  - url: http://localhost:3000
+    description: Servidor Local de Desarrollo
+
+tags:
+  - name: Membresias
+    description: Planes y tarifas disponibles en el gimnasio
+  - name: Socios
+    description: Gestión de clientes/socios del gimnasio
+  - name: Clases
+    description: Programación de clases grupales y control de cupos
+  - name: Reservas
+    description: Reserva de cupos en clases grupales
+
+paths:
+  # ==========================================
+  # RECURSO: MEMBRESÍAS
+  # ==========================================
+  /api/membresias:
+    get:
+      tags: [Membresias]
+      summary: Listar todos los planes de membresía
+      responses:
+        '200':
+          description: Lista de planes de membresía
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Membresia'
+        '500':
+          description: Error interno del servidor
+
+  # ==========================================
+  # RECURSO: SOCIOS
+  # ==========================================
+  /api/socios:
+    get:
+      tags: [Socios]
+      summary: Listar todos los socios registrados
+      responses:
+        '200':
+          description: Colección de socios
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Socio'
+        '500':
+          description: Error interno del servidor
+
+    post:
+      tags: [Socios]
+      summary: Registrar un nuevo socio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SocioInput'
+      responses:
+        '201':
+          description: Socio creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Socio'
+        '400':
+          description: Datos de entrada inválidos o DNI/Email duplicado
+        '500':
+          description: Error interno del servidor
+
+  /api/socios/{id}:
+    get:
+      tags: [Socios]
+      summary: Consultar un socio por su ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Socio encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Socio'
+        '404':
+          description: Socio no encontrado
+        '500':
+          description: Error interno del servidor
+
+    put:
+      tags: [Socios]
+      summary: Actualizar datos de un socio
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SocioInput'
+      responses:
+        '200':
+          description: Socio actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Socio'
+        '400':
+          description: Datos de entrada inválidos
+        '404':
+          description: Socio no encontrado
+        '500':
+          description: Error interno del servidor
+
+    delete:
+      tags: [Socios]
+      summary: Eliminar un socio por ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '204':
+          description: Socio eliminado correctamente (sin contenido)
+        '404':
+          description: Socio no encontrado
+        '500':
+          description: Error interno del servidor
+
+  # ==========================================
+  # RECURSO: CLASES GRUPALES
+  # ==========================================
+  /api/clases:
+    get:
+      tags: [Clases]
+      summary: Listar clases grupales y cupos disponibles
+      responses:
+        '200':
+          description: Lista de clases grupales
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Clase'
+        '500':
+          description: Error interno del servidor
+
+    post:
+      tags: [Clases]
+      summary: Programar una nueva clase grupal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClaseInput'
+      responses:
+        '201':
+          description: Clase creada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Clase'
+        '400':
+          description: Datos inválidos (ej. aforo <= 0)
+        '500':
+          description: Error interno del servidor
+
+  # ==========================================
+  # RECURSO: RESERVAS DE CUPOS
+  # ==========================================
+  /api/reservas:
+    get:
+      tags: [Reservas]
+      summary: Listar todas las reservas realizadas
+      responses:
+        '200':
+          description: Lista de reservas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Reserva'
+
+    post:
+      tags: [Reservas]
+      summary: Reservar un cupo en una clase grupal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaInput'
+      responses:
+        '201':
+          description: Reserva confirmada y cupo descontado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+        '400':
+          description: Sin cupos disponibles, membresía vencida o datos inválidos
+        '404':
+          description: Socio o clase no encontrados
+        '500':
+          description: Error interno del servidor
+
+components:
+  schemas:
+    Membresia:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        nombre:
+          type: string
+          example: "Plan Mensual Full"
+        precio:
+          type: number
+          example: 120.00
+        duracionDias:
+          type: integer
+          example: 30
+
+    SocioInput:
+      type: object
+      required: [dni, nombres, apellidos, email, membresiaId]
+      properties:
+        dni:
+          type: string
+          minLength: 8
+          maxLength: 12
+          example: "74859612"
+        nombres:
+          type: string
+          minLength: 2
+          example: "Carlos Alberto"
+        apellidos:
+          type: string
+          minLength: 2
+          example: "Mendoza Quispe"
+        email:
+          type: string
+          format: email
+          example: "carlos.mendoza@email.com"
+        telefono:
+          type: string
+          example: "987654321"
+        membresiaId:
+          type: integer
+          minimum: 1
+          example: 1
+
+    Socio:
+      allOf:
+        - $ref: '#/components/schemas/SocioInput'
+        - type: object
+          properties:
+            id:
+              type: integer
+              example: 1
+            estado:
+              type: string
+              enum: [ACTIVO, VENCIDO, SUSPENDIDO]
+              example: "ACTIVO"
+            fechaRegistro:
+              type: string
+              format: date-time
+
+    ClaseInput:
+      type: object
+      required: [nombre, entrenador, horario, cupoMaximo]
+      properties:
+        nombre:
+          type: string
+          example: "Spinning Extremo"
+        entrenador:
+          type: string
+          example: "Marco Antonio"
+        horario:
+          type: string
+          format: date-time
+          example: "2026-11-20T18:00:00Z"
+        cupoMaximo:
+          type: integer
+          minimum: 1
+          example: 20
+
+    Clase:
+      allOf:
+        - $ref: '#/components/schemas/ClaseInput'
+        - type: object
+          properties:
+            id:
+              type: integer
+              example: 1
+            cuposDisponibles:
+              type: integer
+              example: 20
+
+    ReservaInput:
+      type: object
+      required: [socioId, claseId]
+      properties:
+        socioId:
+          type: integer
+          minimum: 1
+          example: 1
+        claseId:
+          type: integer
+          minimum: 1
+          example: 1
+
+    Reserva:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        socioId:
+          type: integer
+          example: 1
+        claseId:
+          type: integer
+          example: 1
+        estado:
+          type: string
+          enum: [CONFIRMADA, CANCELADA]
+          example: "CONFIRMADA"
+        fechaReserva:
+          type: string
+          format: date-time
