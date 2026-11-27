@@ -1,51 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1795697934081" clover="3.2.0">
-  <project timestamp="1795697934081" name="All files">
-    <metrics statements="211" coveredstatements="154" conditionals="91" coveredconditionals="29" methods="43" coveredmethods="34" elements="345" coveredelements="217" complexity="0" loc="211" ncloc="211" packages="8" files="19" classes="19"/>
+<coverage generated="1795815087703" clover="3.2.0">
+  <project timestamp="1795815087703" name="All files">
+    <metrics statements="270" coveredstatements="192" conditionals="122" coveredconditionals="49" methods="54" coveredmethods="42" elements="446" coveredelements="283" complexity="0" loc="270" ncloc="270" packages="8" files="22" classes="22"/>
     <package name="src">
-      <metrics statements="16" coveredstatements="14" conditionals="4" coveredconditionals="0" methods="1" coveredmethods="0"/>
+      <metrics statements="19" coveredstatements="17" conditionals="4" coveredconditionals="0" methods="1" coveredmethods="0"/>
       <file name="app.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\app.js">
-        <metrics statements="16" coveredstatements="14" conditionals="4" coveredconditionals="0" methods="1" coveredmethods="0"/>
-        <line num="29" count="1" type="stmt"/>
-        <line num="30" count="1" type="stmt"/>
-        <line num="32" count="1" type="stmt"/>
-        <line num="33" count="1" type="stmt"/>
-        <line num="34" count="1" type="stmt"/>
-        <line num="37" count="1" type="stmt"/>
-        <line num="38" count="1" type="stmt"/>
-        <line num="41" count="1" type="stmt"/>
-        <line num="42" count="1" type="stmt"/>
-        <line num="44" count="1" type="stmt"/>
-        <line num="53" count="1" type="stmt"/>
-        <line num="61" count="1" type="stmt"/>
-        <line num="62" count="1" type="stmt"/>
-        <line num="65" count="1" type="stmt"/>
-        <line num="66" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="67" count="0" type="stmt"/>
+        <metrics statements="19" coveredstatements="17" conditionals="4" coveredconditionals="0" methods="1" coveredmethods="0"/>
+        <line num="31" count="2" type="stmt"/>
+        <line num="32" count="2" type="stmt"/>
+        <line num="34" count="2" type="stmt"/>
+        <line num="35" count="2" type="stmt"/>
+        <line num="36" count="2" type="stmt"/>
+        <line num="39" count="2" type="stmt"/>
+        <line num="40" count="2" type="stmt"/>
+        <line num="43" count="2" type="stmt"/>
+        <line num="44" count="2" type="stmt"/>
+        <line num="46" count="2" type="stmt"/>
+        <line num="55" count="2" type="stmt"/>
+        <line num="63" count="2" type="stmt"/>
+        <line num="64" count="2" type="stmt"/>
+        <line num="65" count="2" type="stmt"/>
+        <line num="68" count="2" type="stmt"/>
+        <line num="69" count="2" type="stmt"/>
+        <line num="72" count="2" type="stmt"/>
+        <line num="73" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="74" count="0" type="stmt"/>
       </file>
     </package>
     <package name="src.application.reservas">
       <metrics statements="28" coveredstatements="28" conditionals="8" coveredconditionals="8" methods="8" coveredmethods="8"/>
       <file name="CrearClaseUseCase.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\application\reservas\CrearClaseUseCase.js">
         <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
-        <line num="5" count="2" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
         <line num="8" count="1" type="stmt"/>
         <line num="9" count="1" type="stmt"/>
       </file>
       <file name="ListarClasesUseCase.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\application\reservas\ListarClasesUseCase.js">
         <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
-        <line num="3" count="2" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
         <line num="6" count="1" type="stmt"/>
       </file>
       <file name="ListarReservasUseCase.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\application\reservas\ListarReservasUseCase.js">
         <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
-        <line num="3" count="2" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
         <line num="6" count="1" type="stmt"/>
       </file>
       <file name="ReservarCupoUseCase.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\application\reservas\ReservarCupoUseCase.js">
         <metrics statements="21" coveredstatements="21" conditionals="8" coveredconditionals="8" methods="2" coveredmethods="2"/>
-        <line num="3" count="2" type="stmt"/>
-        <line num="4" count="2" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
         <line num="8" count="5" type="stmt"/>
         <line num="9" count="5" type="cond" truecount="2" falsecount="0"/>
         <line num="10" count="1" type="stmt"/>
@@ -71,7 +74,7 @@
       <metrics statements="27" coveredstatements="24" conditionals="6" coveredconditionals="5" methods="10" coveredmethods="10"/>
       <file name="ActualizarSocioUseCase.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\application\socios\ActualizarSocioUseCase.js">
         <metrics statements="8" coveredstatements="8" conditionals="2" coveredconditionals="2" methods="2" coveredmethods="2"/>
-        <line num="5" count="2" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
         <line num="8" count="2" type="stmt"/>
         <line num="9" count="2" type="cond" truecount="2" falsecount="0"/>
         <line num="10" count="1" type="stmt"/>
@@ -82,7 +85,7 @@
       </file>
       <file name="EliminarSocioUseCase.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\application\socios\EliminarSocioUseCase.js">
         <metrics statements="7" coveredstatements="4" conditionals="2" coveredconditionals="1" methods="2" coveredmethods="2"/>
-        <line num="3" count="2" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
         <line num="6" count="1" type="stmt"/>
         <line num="7" count="1" type="cond" truecount="1" falsecount="1"/>
         <line num="8" count="0" type="stmt"/>
@@ -92,12 +95,12 @@
       </file>
       <file name="ListarSociosUseCase.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\application\socios\ListarSociosUseCase.js">
         <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
-        <line num="3" count="2" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
         <line num="6" count="1" type="stmt"/>
       </file>
       <file name="ObtenerSocioUseCase.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\application\socios\ObtenerSocioUseCase.js">
         <metrics statements="7" coveredstatements="7" conditionals="2" coveredconditionals="2" methods="2" coveredmethods="2"/>
-        <line num="3" count="2" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
         <line num="6" count="2" type="stmt"/>
         <line num="7" count="2" type="cond" truecount="2" falsecount="0"/>
         <line num="8" count="1" type="stmt"/>
@@ -107,7 +110,7 @@
       </file>
       <file name="RegistrarSocioUseCase.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\application\socios\RegistrarSocioUseCase.js">
         <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
-        <line num="5" count="2" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
         <line num="8" count="1" type="stmt"/>
         <line num="9" count="1" type="stmt"/>
       </file>
@@ -150,10 +153,10 @@
       <metrics statements="5" coveredstatements="4" conditionals="10" coveredconditionals="5" methods="1" coveredmethods="0"/>
       <file name="db.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\infrastructure\config\db.js">
         <metrics statements="5" coveredstatements="4" conditionals="10" coveredconditionals="5" methods="1" coveredmethods="0"/>
-        <line num="4" count="1" type="stmt"/>
-        <line num="6" count="1" type="stmt"/>
-        <line num="8" count="1" type="stmt"/>
-        <line num="16" count="1" type="stmt"/>
+        <line num="4" count="2" type="stmt"/>
+        <line num="6" count="2" type="stmt"/>
+        <line num="8" count="2" type="stmt"/>
+        <line num="16" count="2" type="stmt"/>
         <line num="17" count="0" type="stmt"/>
       </file>
     </package>
@@ -161,26 +164,26 @@
       <metrics statements="60" coveredstatements="39" conditionals="0" coveredconditionals="0" methods="12" coveredmethods="8"/>
       <file name="ReservaController.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\interfaces\controllers\ReservaController.js">
         <metrics statements="24" coveredstatements="8" conditionals="0" coveredconditionals="0" methods="5" coveredmethods="1"/>
-        <line num="3" count="1" type="stmt"/>
-        <line num="4" count="1" type="stmt"/>
-        <line num="5" count="1" type="stmt"/>
-        <line num="6" count="1" type="stmt"/>
-        <line num="9" count="1" type="stmt"/>
+        <line num="3" count="2" type="stmt"/>
+        <line num="4" count="2" type="stmt"/>
+        <line num="5" count="2" type="stmt"/>
+        <line num="6" count="2" type="stmt"/>
+        <line num="9" count="2" type="stmt"/>
         <line num="10" count="0" type="stmt"/>
         <line num="11" count="0" type="stmt"/>
         <line num="12" count="0" type="stmt"/>
         <line num="14" count="0" type="stmt"/>
-        <line num="18" count="1" type="stmt"/>
+        <line num="18" count="2" type="stmt"/>
         <line num="19" count="0" type="stmt"/>
         <line num="20" count="0" type="stmt"/>
         <line num="21" count="0" type="stmt"/>
         <line num="23" count="0" type="stmt"/>
-        <line num="27" count="1" type="stmt"/>
+        <line num="27" count="2" type="stmt"/>
         <line num="28" count="0" type="stmt"/>
         <line num="29" count="0" type="stmt"/>
         <line num="30" count="0" type="stmt"/>
         <line num="32" count="0" type="stmt"/>
-        <line num="36" count="1" type="stmt"/>
+        <line num="36" count="2" type="stmt"/>
         <line num="37" count="0" type="stmt"/>
         <line num="38" count="0" type="stmt"/>
         <line num="39" count="0" type="stmt"/>
@@ -188,38 +191,38 @@
       </file>
       <file name="SocioController.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\interfaces\controllers\SocioController.js">
         <metrics statements="36" coveredstatements="31" conditionals="0" coveredconditionals="0" methods="7" coveredmethods="7"/>
-        <line num="3" count="2" type="stmt"/>
-        <line num="4" count="2" type="stmt"/>
-        <line num="5" count="2" type="stmt"/>
-        <line num="6" count="2" type="stmt"/>
-        <line num="7" count="2" type="stmt"/>
-        <line num="8" count="2" type="stmt"/>
-        <line num="11" count="2" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="8" count="3" type="stmt"/>
+        <line num="11" count="3" type="stmt"/>
         <line num="12" count="1" type="stmt"/>
         <line num="13" count="1" type="stmt"/>
         <line num="14" count="1" type="stmt"/>
         <line num="16" count="0" type="stmt"/>
-        <line num="20" count="2" type="stmt"/>
+        <line num="20" count="3" type="stmt"/>
         <line num="21" count="2" type="stmt"/>
         <line num="22" count="2" type="stmt"/>
         <line num="23" count="1" type="stmt"/>
         <line num="25" count="1" type="stmt"/>
-        <line num="29" count="2" type="stmt"/>
+        <line num="29" count="3" type="stmt"/>
         <line num="30" count="1" type="stmt"/>
         <line num="31" count="1" type="stmt"/>
         <line num="32" count="1" type="stmt"/>
         <line num="34" count="0" type="stmt"/>
-        <line num="38" count="2" type="stmt"/>
+        <line num="38" count="3" type="stmt"/>
         <line num="39" count="1" type="stmt"/>
         <line num="40" count="1" type="stmt"/>
         <line num="41" count="1" type="stmt"/>
         <line num="43" count="0" type="stmt"/>
-        <line num="47" count="2" type="stmt"/>
+        <line num="47" count="3" type="stmt"/>
         <line num="48" count="1" type="stmt"/>
         <line num="49" count="1" type="stmt"/>
         <line num="50" count="1" type="stmt"/>
         <line num="52" count="0" type="stmt"/>
-        <line num="56" count="2" type="stmt"/>
+        <line num="56" count="3" type="stmt"/>
         <line num="57" count="1" type="stmt"/>
         <line num="58" count="1" type="stmt"/>
         <line num="59" count="1" type="stmt"/>
@@ -227,15 +230,61 @@
       </file>
     </package>
     <package name="src.interfaces.middlewares">
-      <metrics statements="37" coveredstatements="7" conditionals="52" coveredconditionals="2" methods="4" coveredmethods="1"/>
+      <metrics statements="77" coveredstatements="28" conditionals="71" coveredconditionals="12" methods="12" coveredmethods="6"/>
+      <file name="auth.middleware.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\interfaces\middlewares\auth.middleware.js">
+        <metrics statements="18" coveredstatements="17" conditionals="10" coveredconditionals="10" methods="4" coveredmethods="4"/>
+        <line num="3" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="5" count="2" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="7" count="3" type="cond" truecount="4" falsecount="0"/>
+        <line num="8" count="1" type="stmt"/>
+        <line num="11" count="2" type="stmt"/>
+        <line num="12" count="2" type="stmt"/>
+        <line num="13" count="2" type="stmt"/>
+        <line num="14" count="2" type="stmt"/>
+        <line num="15" count="2" type="stmt"/>
+        <line num="17" count="0" type="stmt"/>
+        <line num="21" count="2" type="stmt"/>
+        <line num="22" count="4" type="stmt"/>
+        <line num="23" count="2" type="cond" truecount="4" falsecount="0"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="28" count="1" type="stmt"/>
+        <line num="32" count="2" type="stmt"/>
+        <line num="33" count="2" type="stmt"/>
+      </file>
+      <file name="cache.middleware.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\interfaces\middlewares\cache.middleware.js">
+        <metrics statements="22" coveredstatements="4" conditionals="9" coveredconditionals="0" methods="4" coveredmethods="1"/>
+        <line num="1" count="2" type="stmt"/>
+        <line num="3" count="2" type="cond" truecount="0" falsecount="1"/>
+        <line num="4" count="4" type="stmt"/>
+        <line num="5" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="7" count="0" type="stmt"/>
+        <line num="8" count="0" type="stmt"/>
+        <line num="9" count="0" type="stmt"/>
+        <line num="11" count="0" type="cond" truecount="0" falsecount="4"/>
+        <line num="12" count="0" type="stmt"/>
+        <line num="13" count="0" type="stmt"/>
+        <line num="14" count="0" type="stmt"/>
+        <line num="15" count="0" type="stmt"/>
+        <line num="18" count="0" type="stmt"/>
+        <line num="19" count="0" type="stmt"/>
+        <line num="20" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="21" count="0" type="stmt"/>
+        <line num="26" count="0" type="stmt"/>
+        <line num="27" count="0" type="stmt"/>
+        <line num="28" count="0" type="stmt"/>
+        <line num="29" count="0" type="stmt"/>
+        <line num="32" count="0" type="stmt"/>
+        <line num="36" count="2" type="stmt"/>
+      </file>
       <file name="validator.middleware.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\interfaces\middlewares\validator.middleware.js">
         <metrics statements="37" coveredstatements="7" conditionals="52" coveredconditionals="2" methods="4" coveredmethods="1"/>
-        <line num="1" count="1" type="stmt"/>
+        <line num="1" count="2" type="stmt"/>
         <line num="2" count="0" type="stmt"/>
         <line num="3" count="0" type="cond" truecount="0" falsecount="4"/>
         <line num="4" count="0" type="stmt"/>
         <line num="6" count="0" type="stmt"/>
-        <line num="9" count="1" type="stmt"/>
+        <line num="9" count="2" type="stmt"/>
         <line num="10" count="1" type="stmt"/>
         <line num="12" count="1" type="cond" truecount="2" falsecount="4"/>
         <line num="13" count="1" type="stmt"/>
@@ -249,7 +298,7 @@
         <line num="25" count="0" type="cond" truecount="0" falsecount="4"/>
         <line num="26" count="0" type="stmt"/>
         <line num="28" count="0" type="stmt"/>
-        <line num="31" count="1" type="stmt"/>
+        <line num="31" count="2" type="stmt"/>
         <line num="32" count="0" type="stmt"/>
         <line num="34" count="0" type="cond" truecount="0" falsecount="4"/>
         <line num="35" count="0" type="stmt"/>
@@ -260,7 +309,7 @@
         <line num="43" count="0" type="cond" truecount="0" falsecount="4"/>
         <line num="44" count="0" type="stmt"/>
         <line num="46" count="0" type="stmt"/>
-        <line num="49" count="1" type="stmt"/>
+        <line num="49" count="2" type="stmt"/>
         <line num="50" count="0" type="stmt"/>
         <line num="52" count="0" type="cond" truecount="0" falsecount="4"/>
         <line num="53" count="0" type="stmt"/>
@@ -270,28 +319,47 @@
       </file>
     </package>
     <package name="src.interfaces.routes">
-      <metrics statements="16" coveredstatements="16" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
+      <metrics statements="32" coveredstatements="30" conditionals="12" coveredconditionals="10" methods="5" coveredmethods="5"/>
+      <file name="auth.routes.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\interfaces\routes\auth.routes.js">
+        <metrics statements="14" coveredstatements="12" conditionals="12" coveredconditionals="10" methods="2" coveredmethods="2"/>
+        <line num="4" count="2" type="stmt"/>
+        <line num="5" count="2" type="stmt"/>
+        <line num="7" count="2" type="stmt"/>
+        <line num="8" count="2" type="stmt"/>
+        <line num="10" count="2" type="cond" truecount="3" falsecount="1"/>
+        <line num="11" count="0" type="stmt"/>
+        <line num="15" count="2" type="cond" truecount="4" falsecount="0"/>
+        <line num="16" count="1" type="stmt"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="20" count="1" type="cond" truecount="3" falsecount="1"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="25" count="0" type="stmt"/>
+        <line num="28" count="2" type="stmt"/>
+      </file>
       <file name="reserva.routes.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\interfaces\routes\reserva.routes.js">
         <metrics statements="7" coveredstatements="7" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-        <line num="4" count="1" type="stmt"/>
-        <line num="5" count="1" type="stmt"/>
-        <line num="7" count="1" type="stmt"/>
-        <line num="8" count="1" type="stmt"/>
-        <line num="10" count="1" type="stmt"/>
-        <line num="11" count="1" type="stmt"/>
-        <line num="13" count="1" type="stmt"/>
+        <line num="4" count="2" type="stmt"/>
+        <line num="5" count="2" type="stmt"/>
+        <line num="7" count="2" type="stmt"/>
+        <line num="8" count="2" type="stmt"/>
+        <line num="10" count="2" type="stmt"/>
+        <line num="11" count="2" type="stmt"/>
+        <line num="13" count="2" type="stmt"/>
       </file>
       <file name="socio.routes.js" path="C:\Users\Hp Core i5\Desktop\SistemaGYM\Sistema-Gestion-Gym\backend\src\interfaces\routes\socio.routes.js">
-        <metrics statements="9" coveredstatements="9" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-        <line num="4" count="1" type="stmt"/>
-        <line num="5" count="1" type="stmt"/>
-        <line num="7" count="1" type="stmt"/>
-        <line num="9" count="1" type="stmt"/>
-        <line num="10" count="1" type="stmt"/>
-        <line num="11" count="1" type="stmt"/>
-        <line num="12" count="1" type="stmt"/>
-        <line num="13" count="1" type="stmt"/>
-        <line num="15" count="1" type="stmt"/>
+        <metrics statements="11" coveredstatements="11" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
+        <line num="5" count="2" type="stmt"/>
+        <line num="6" count="2" type="stmt"/>
+        <line num="8" count="2" type="stmt"/>
+        <line num="10" count="2" type="stmt"/>
+        <line num="11" count="2" type="stmt"/>
+        <line num="12" count="2" type="stmt"/>
+        <line num="13" count="2" type="stmt"/>
+        <line num="14" count="2" type="stmt"/>
+        <line num="17" count="2" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="25" count="2" type="stmt"/>
       </file>
     </package>
   </project>

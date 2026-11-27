@@ -25,6 +25,8 @@ import { SocioController } from './interfaces/controllers/SocioController.js';
 import { ReservaController } from './interfaces/controllers/ReservaController.js';
 import { createSocioRouter } from './interfaces/routes/socio.routes.js';
 import { createReservaRouter } from './interfaces/routes/reserva.routes.js';
+import { createAuthRouter } from './interfaces/routes/auth.routes.js';
+import { cacheMiddleware } from './interfaces/middlewares/cache.middleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -56,6 +58,11 @@ const reservaController = new ReservaController({
   listarReservasUseCase: new ListarReservasUseCase(reservaRepository),
   reservarCupoUseCase: new ReservarCupoUseCase(reservaRepository, socioRepository),
 });
+
+// Rutas de Autenticación y Caché de Rendimiento (AC-01 / AC-04)
+app.use('/api', createAuthRouter());
+app.use('/api/clases', cacheMiddleware(30));
+app.use('/api/membresias', cacheMiddleware(60));
 
 // Rutas de la API
 app.use('/api', createSocioRouter(socioController));
