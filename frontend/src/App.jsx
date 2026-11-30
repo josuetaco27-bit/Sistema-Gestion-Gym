@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import LoginPage from './pages/LoginPage';
 import SociosModule from './components/SociosModule';
 import ClasesReservasModule from './components/ClasesReservasModule';
@@ -15,6 +15,34 @@ export default function App() {
   });
   const [tab, setTab] = useState('socios');
   const [rbacStatus, setRbacStatus] = useState('');
+  const [stats, setStats] = useState({
+    totalSocios: 0,
+    sociosActivos: 0,
+    totalClases: 0,
+    totalReservas: 0,
+  });
+
+  useEffect(() => {
+    if (!user) return;
+    const cargarKpis = async () => {
+      try {
+        const [socios, clases, reservas] = await Promise.all([
+          api.getSocios(),
+          api.getClases(),
+          api.getReservas(),
+        ]);
+        setStats({
+          totalSocios: socios.length,
+          sociosActivos: socios.filter((s) => s.estado === 'ACTIVO').length,
+          totalClases: clases.length,
+          totalReservas: reservas.length,
+        });
+      } catch (_) {
+        // Silencioso si aún no cargan
+      }
+    };
+    cargarKpis();
+  }, [user, tab]);
 
   const handleLogout = () => {
     localStorage.removeItem('gymsystem_token');
@@ -41,7 +69,21 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="topbar-left">
-          <h1>🏋️ GymSystem</h1>
+          <div className="brand-box">
+            <img
+              src="/logo-giova.png"
+              alt="Giova Coach"
+              className="brand-logo-img"
+              onError={(e) => (e.currentTarget.style.display = 'none')}
+            />
+            <div className="brand-titles">
+              <h1>
+                GIOVA<span>COACH</span>
+              </h1>
+              <small>Centro de Alto Rendimiento</small>
+            </div>
+          </div>
+
           <nav className="nav-tabs">
             <button
               className={tab === 'socios' ? 'tab active' : 'tab'}
@@ -71,11 +113,30 @@ export default function App() {
         </div>
       </header>
 
-      {rbacStatus && (
-        <div className="rbac-banner">
-          {rbacStatus}
+      <section className="kpi-strip">
+        <div className="kpi-card">
+          <span className="kpi-label">Total Atletas / Socios</span>
+          <span className="kpi-value">{stats.totalSocios}</span>
+          <span className="kpi-sub">Base de datos PostgreSQL</span>
         </div>
-      )}
+        <div className="kpi-card">
+          <span className="kpi-label">Membresías Activas</span>
+          <span className="kpi-value">{stats.sociosActivos}</span>
+          <span className="kpi-sub">Habilitados para reserva</span>
+        </div>
+        <div className="kpi-card">
+          <span className="kpi-label">Clases Programadas</span>
+          <span className="kpi-value">{stats.totalClases}</span>
+          <span className="kpi-sub">Entrenamiento funcional y sala</span>
+        </div>
+        <div className="kpi-card">
+          <span className="kpi-label">Reservas Confirmadas</span>
+          <span className="kpi-value">{stats.totalReservas}</span>
+          <span className="kpi-sub">Control de aforo en vivo</span>
+        </div>
+      </section>
+
+      {rbacStatus && <div className="rbac-banner">{rbacStatus}</div>}
 
       <main className="main-content">
         {tab === 'socios' ? (
