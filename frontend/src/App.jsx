@@ -2,6 +2,7 @@ import { useState } from 'react';
 import LoginPage from './pages/LoginPage';
 import SociosModule from './components/SociosModule';
 import ClasesReservasModule from './components/ClasesReservasModule';
+import AsistenteWidget from './components/AsistenteWidget';
 import { api } from './services/api';
 import './App.css';
 
@@ -83,6 +84,8 @@ export default function App() {
           <ClasesReservasModule />
         )}
       </main>
+
+      <AsistenteWidget />
     </div>
   );
 }

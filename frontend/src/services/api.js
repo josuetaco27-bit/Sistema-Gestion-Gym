@@ -92,4 +92,13 @@ export const api = {
     const res = await fetch(`${API_URL}/admin/reportes`, { headers: getHeaders() });
     return handleResponse(res);
   },
+
+  consultarAsistente: async (pregunta) => {
+    const res = await fetch(`${API_URL}/asistente/consultar`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify({ pregunta }),
+    });
+    return handleResponse(res);
+  },
 };

@@ -19,6 +19,7 @@ import { ListarClasesUseCase } from './application/reservas/ListarClasesUseCase.
 import { CrearClaseUseCase } from './application/reservas/CrearClaseUseCase.js';
 import { ListarReservasUseCase } from './application/reservas/ListarReservasUseCase.js';
 import { ReservarCupoUseCase } from './application/reservas/ReservarCupoUseCase.js';
+import { ConsultarAsistenteUseCase } from './application/asistente/ConsultarAsistenteUseCase.js';
 
 // Interfaces
 import { SocioController } from './interfaces/controllers/SocioController.js';
@@ -26,6 +27,7 @@ import { ReservaController } from './interfaces/controllers/ReservaController.js
 import { createSocioRouter } from './interfaces/routes/socio.routes.js';
 import { createReservaRouter } from './interfaces/routes/reserva.routes.js';
 import { createAuthRouter } from './interfaces/routes/auth.routes.js';
+import { createAsistenteRouter } from './interfaces/routes/asistente.routes.js';
 import { cacheMiddleware } from './interfaces/middlewares/cache.middleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -59,6 +61,11 @@ const reservaController = new ReservaController({
   reservarCupoUseCase: new ReservarCupoUseCase(reservaRepository, socioRepository),
 });
 
+const consultarAsistenteUseCase = new ConsultarAsistenteUseCase(
+  socioRepository,
+  reservaRepository
+);
+
 // Rutas de Autenticación y Caché de Rendimiento (AC-01 / AC-04)
 app.use('/api', createAuthRouter());
 app.use('/api/clases', cacheMiddleware(30));
@@ -67,6 +74,7 @@ app.use('/api/membresias', cacheMiddleware(60));
 // Rutas de la API
 app.use('/api', createSocioRouter(socioController));
 app.use('/api', createReservaRouter(reservaController));
+app.use('/api', createAsistenteRouter(consultarAsistenteUseCase));
 
 // Middleware global de manejo de errores
 app.use((err, req, res, next) => {
