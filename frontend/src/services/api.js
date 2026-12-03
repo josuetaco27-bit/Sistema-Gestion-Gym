@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const getHeaders = () => {
   const headers = { 'Content-Type': 'application/json' };
@@ -89,7 +89,7 @@ export const api = {
 
   // Reporte Administrativo (Prueba RBAC)
   getReporteAdmin: async () => {
-    const res = await fetch(`${API_URL}/admin/reportes`, { headers: getHeaders() });
+      
     return handleResponse(res);
   },
 
