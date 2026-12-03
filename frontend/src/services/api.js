@@ -1,4 +1,5 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const RAW_API_URL = import.meta.env.VITE_API_URL || 'https://sistema-gestion-gym.onrender.com/api';
+const API_URL = RAW_API_URL.replace(/\/+$/, '');
 
 const getHeaders = () => {
   const headers = { 'Content-Type': 'application/json' };
@@ -9,9 +10,13 @@ const getHeaders = () => {
   return headers;
 };
 
-const handleResponse = async (res) => {
-  if (res.status === 204) return null;
-  const data = await res.json().catch(() => ({}));
+const handleResponse = async (res, fallback = null) => {
+  if (res.status === 204) return fallback;
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(`Respuesta no válida del servidor (esperaba JSON, recibió ${contentType || 'HTML'}). Revisa VITE_API_URL.`);
+  }
+  const data = await res.json();
   if (!res.ok) {
     throw new Error(data.message || `Error HTTP ${res.status}`);
   }
@@ -31,11 +36,13 @@ export const api = {
   // Membresías y Socios
   getMembresias: async () => {
     const res = await fetch(`${API_URL}/membresias`, { headers: getHeaders() });
-    return handleResponse(res);
+    const data = await handleResponse(res, []);
+    return Array.isArray(data) ? data : [];
   },
   getSocios: async () => {
     const res = await fetch(`${API_URL}/socios`, { headers: getHeaders() });
-    return handleResponse(res);
+    const data = await handleResponse(res, []);
+    return Array.isArray(data) ? data : [];
   },
   createSocio: async (socio) => {
     const res = await fetch(`${API_URL}/socios`, {
@@ -64,7 +71,8 @@ export const api = {
   // Clases y Reservas
   getClases: async () => {
     const res = await fetch(`${API_URL}/clases`, { headers: getHeaders() });
-    return handleResponse(res);
+    const data = await handleResponse(res, []);
+    return Array.isArray(data) ? data : [];
   },
   createClase: async (clase) => {
     const res = await fetch(`${API_URL}/clases`, {
@@ -76,7 +84,8 @@ export const api = {
   },
   getReservas: async () => {
     const res = await fetch(`${API_URL}/reservas`, { headers: getHeaders() });
-    return handleResponse(res);
+    const data = await handleResponse(res, []);
+    return Array.isArray(data) ? data : [];
   },
   reservarCupo: async (reserva) => {
     const res = await fetch(`${API_URL}/reservas`, {
@@ -89,8 +98,8 @@ export const api = {
 
   // Reporte Administrativo (Prueba RBAC)
   getReporteAdmin: async () => {
-      
-    return handleResponse(res);
+    const res = await fetch(`${API_URL}/admin/reporte`, { headers: getHeaders() });
+    return handleResponse(res, {});
   },
 
   consultarAsistente: async (pregunta) => {
