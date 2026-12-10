@@ -10,6 +10,7 @@ import { PostgresSocioRepository } from './infrastructure/repositories/PostgresS
 import { PostgresReservaRepository } from './infrastructure/repositories/PostgresReservaRepository.js';
 import { PostgresPagoRepository } from './infrastructure/repositories/PostgresPagoRepository.js';
 import { PasarelaPagoAdapter } from './infrastructure/adapters/PasarelaPagoAdapter.js';
+import { AsistenteLLMAdapter } from './infrastructure/adapters/AsistenteLLMAdapter.js';
 
 // Application Use Cases
 import { ListarSociosUseCase } from './application/socios/ListarSociosUseCase.js';
@@ -68,15 +69,19 @@ const reservaController = new ReservaController({
   reservarCupoUseCase: new ReservarCupoUseCase(reservaRepository, socioRepository),
 });
 
-const consultarAsistenteUseCase = new ConsultarAsistenteUseCase(
-  socioRepository,
-  reservaRepository
-);
 
 const pagoController = new PagoController({
   procesarPagoUseCase: new ProcesarPagoUseCase(pagoRepository, socioRepository, pasarelaAdapter),
   pagoRepository,
 });
+
+const asistenteLLMAdapter = new AsistenteLLMAdapter();
+const consultarAsistenteUseCase = new ConsultarAsistenteUseCase(
+  socioRepository,
+  reservaRepository,
+  pagoRepository,
+  asistenteLLMAdapter
+);
 
 // Rutas de Autenticación y Caché de Rendimiento (AC-01 / AC-04)
 app.use('/api', createAuthRouter());

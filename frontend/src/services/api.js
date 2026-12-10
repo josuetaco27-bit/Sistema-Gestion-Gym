@@ -117,11 +117,11 @@ export const api = {
     return handleResponse(res, {});
   },
 
-  consultarAsistente: async (pregunta) => {
+  consultarAsistente: async (pregunta, historial = []) => {
     const res = await fetch(`${API_URL}/asistente/consultar`, {
       method: 'POST',
       headers: getHeaders(),
-      body: JSON.stringify({ pregunta }),
+      body: JSON.stringify({ pregunta, historial }),
     });
     return handleResponse(res);
   },

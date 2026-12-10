@@ -6,9 +6,10 @@ export function createAsistenteRouter(consultarAsistenteUseCase) {
 
   router.post('/asistente/consultar', verificarToken, async (req, res, next) => {
     try {
-      const { pregunta } = req.body;
+      const { pregunta, historial = [] } = req.body;
       const resultado = await consultarAsistenteUseCase.execute({
         pregunta,
+        historial,
         rol: req.user?.rol || 'RECEPCION',
       });
       res.json(resultado);

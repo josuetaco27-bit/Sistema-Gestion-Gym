@@ -1,28 +1,31 @@
 export class ConsultarAsistenteUseCase {
-  constructor(socioRepository, reservaRepository) {
+  constructor(socioRepository, reservaRepository, pagoRepository = null, llmAdapter = null) {
     this.socioRepository = socioRepository;
     this.reservaRepository = reservaRepository;
+    this.pagoRepository = pagoRepository;
+    this.llmAdapter = llmAdapter;
   }
 
-  async execute({ pregunta, rol }) {
+  async execute({ pregunta, rol, historial = [] }) {
     if (!pregunta || !pregunta.trim()) {
       const err = new Error('La pregunta no puede estar vacía.');
       err.statusCode = 400;
       throw err;
     }
 
-    // 1. Consultar el estado real desde PostgreSQL
-    const socios = this.socioRepository.listar
-      ? await this.socioRepository.listar()
-      : await this.socioRepository.findAll();
-
-    const clases = this.reservaRepository.listarClases
-      ? await this.reservaRepository.listarClases()
-      : await this.reservaRepository.findAllClases();
-
-    const reservas = this.reservaRepository.listarReservas
-      ? await this.reservaRepository.listarReservas()
-      : await this.reservaRepository.findAllReservas();
+    // 1. Consultar el estado real desde PostgreSQL (Socios, Clases, Reservas y Pagos)
+    const [socios, clases, reservas, pagos] = await Promise.all([
+      this.socioRepository.listar
+        ? this.socioRepository.listar()
+        : this.socioRepository.findAll(),
+      this.reservaRepository.listarClases
+        ? this.reservaRepository.listarClases()
+        : this.reservaRepository.findAllClases(),
+      this.reservaRepository.listarReservas
+        ? this.reservaRepository.listarReservas()
+        : this.reservaRepository.findAllReservas(),
+      this.pagoRepository ? this.pagoRepository.findAll().catch(() => []) : Promise.resolve([]),
+    ]);
 
     const activos = socios.filter((s) => s.estado === 'ACTIVO').length;
     const inactivos = socios.length - activos;
@@ -30,77 +33,88 @@ export class ConsultarAsistenteUseCase {
       (c) => (c.cupos_disponibles ?? c.cuposDisponibles ?? c.cupo_maximo ?? 0) > 0
     );
 
+    const totalRecaudado = pagos.reduce((sum, p) => sum + Number(p.monto || 0), 0);
+    const pagosTarjeta = pagos.filter((p) => p.metodoPago === 'TARJETA').length;
+    const pagosYape = pagos.filter((p) => p.metodoPago === 'YAPE_PLIN').length;
+    const pagosEfectivo = pagos.filter((p) => p.metodoPago === 'EFECTIVO').length;
+
     const contextoGimnasio = `
-      Datos actuales de GymSystem:
-      - Total de socios: ${socios.length} (Activos: ${activos}, Inactivos: ${inactivos}).
-      - Total de clases programadas: ${clases.length}.
-      - Clases con cupos disponibles: ${
-        clasesConCupo
-          .map(
-            (c) =>
-              `${c.nombre} (${c.cupos_disponibles ?? c.cupo_maximo} cupos, entrenador ${c.entrenador || 'asignado'})`
-          )
-          .join('; ') || 'Ninguna'
-      }.
-      - Total de reservas registradas: ${reservas.length}.
-      - Rol del usuario que consulta: ${rol}.
+Datos actuales en vivo de GIOVA COACH (GymSystem):
+- Socios: ${socios.length} registrados (${activos} ACTIVOS, ${inactivos} INACTIVOS/SUSPENDIDOS).
+- Clases programadas: ${clases.length} (${clasesConCupo.length} con cupos libres).
+- Detalle de clases disponibles: ${
+      clasesConCupo
+        .map(
+          (c) =>
+            `${c.nombre} (${c.cupos_disponibles ?? c.cuposDisponibles ?? c.cupo_maximo} cupos, horario ${c.horario || 'por definir'}, coach ${c.entrenador || 'asignado'})`
+        )
+        .join('; ') || 'Ninguna'
+    }.
+- Reservas confirmadas: ${reservas.length}.
+- Facturación y Pasarela de Pagos: ${pagos.length} transacciones aprobadas por un total de S/ ${totalRecaudado.toFixed(2)} (Tarjeta: ${pagosTarjeta}, Yape/Plin: ${pagosYape}, Efectivo: ${pagosEfectivo}).
+- Rol del usuario que consulta: ${rol || 'OPERADOR'}.
     `.trim();
 
-    // 2. Modo LLM Real (si defines GEMINI_API_KEY en tu entorno)
-    if (process.env.GEMINI_API_KEY) {
-      try {
-        const response = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [
-                {
-                  parts: [
-                    {
-                      text: `Eres el Asistente IA oficial de GymSystem. Responde de forma breve, clara y profesional usando exclusivamente estos datos:\n${contextoGimnasio}\n\nPregunta del usuario: ${pregunta}`,
-                    },
-                  ],
-                },
-              ],
-            }),
-          }
-        );
-        const data = await response.json();
-        const textoIA = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (textoIA) {
-          return { respuesta: textoIA, motor: 'Gemini LLM + Contexto PostgreSQL' };
-        }
-      } catch (_) {
-        // Fallback automático al motor local si no hay API Key o conexión
+    // 2. Delegar al Adapter LLM externo si está configurado (ADR-005)
+    if (this.llmAdapter) {
+      const respuestaLLM = await this.llmAdapter.generarRespuesta({
+        pregunta,
+        contextoGimnasio,
+        historial,
+      });
+      if (respuestaLLM) {
+        return { respuesta: respuestaLLM, motor: 'Gemini 2.5 Flash + PostgreSQL RAG' };
       }
     }
 
-    // 3. Motor Inteligente Local Contextual (100% confiable para demos y pruebas)
+    // 3. Motor Analítico y Coach Local (Fallback 100% determinista sin fallos)
     const q = pregunta.toLowerCase();
     let respuesta = '';
 
-    if (q.includes('socio') || q.includes('activo') || q.includes('miembro')) {
-      respuesta = `Actualmente GymSystem registra ${socios.length} socios en total: ${activos} con membresía ACTIVA y ${inactivos} en estado INACTIVO.`;
+    if (q.includes('ingreso') || q.includes('pago') || q.includes('recaud') || q.includes('dinero') || q.includes('factura')) {
+      respuesta =
+        `Reporte Financiero de Pasarela GiovaPay:\n` +
+        `• Total recaudado: S/ ${totalRecaudado.toFixed(2)} en ${pagos.length} transacciones aprobadas.\n` +
+        `• Desglose por canal: ${pagosTarjeta} con Tarjeta, ${pagosYape} vía Yape/Plin y ${pagosEfectivo} en Efectivo.\n` +
+        `• Socios con membresía activa: ${activos} de ${socios.length}.`;
+    } else if (q.includes('rutina') || q.includes('entrenamiento') || q.includes('hiit') || q.includes('ejercicio')) {
+      respuesta =
+        `Plan Express Sugerido — GIOVA COACH (45 min):\n` +
+        `• Calentamiento (8 min): Movilidad articular + 3 rondas de jumping jacks y sentadilla aérea.\n` +
+        `• Bloque Principal (25 min — 4 rondas): 12 Sentadillas con barra, 10 Press militar, 12 Remo con mancuerna y 30 seg Plancha abdominal.\n` +
+        `• Finisher Metabólico (8 min): Tabata 20s trabajo / 10s descanso (Burpees + Mountain Climbers).\n` +
+        `• Vuelta a la calma (4 min): Estiramiento de cadena posterior.`;
+    } else if (q.includes('socio') || q.includes('activo') || q.includes('miembro')) {
+      const tasaRetencion = socios.length ? Math.round((activos / socios.length) * 100) : 0;
+      respuesta =
+        `Estado de Cartera de Socios:\n` +
+        `• Total registrados: ${socios.length} atletas.\n` +
+        `• Membresías ACTIVAS: ${activos} (${tasaRetencion}% de tasa activa).\n` +
+        `• Pendientes de renovación (INACTIVOS): ${inactivos}.`;
     } else if (q.includes('clase') || q.includes('cupo') || q.includes('entrenador')) {
       if (clasesConCupo.length === 0) {
-        respuesta = 'No hay clases con cupos disponibles en este momento.';
+        respuesta = 'Todas las clases programadas tienen el aforo completo en este momento.';
       } else {
         const detalle = clasesConCupo
           .map(
             (c) =>
-              `• ${c.nombre} con ${c.entrenador || 'instructor'} (${c.cupos_disponibles ?? c.cupo_maximo} cupos libres)`
+              `• ${c.nombre} (${c.horario || 'Horario regular'}) — Coach ${c.entrenador || 'asignado'}: ${c.cupos_disponibles ?? c.cuposDisponibles ?? c.cupo_maximo} cupos libres`
           )
           .join('\n');
-        respuesta = `Tenemos ${clasesConCupo.length} clases con cupos disponibles:\n${detalle}`;
+        respuesta = `Clases habilitadas con cupos disponibles (${clasesConCupo.length}):\n${detalle}`;
       }
     } else if (q.includes('reserva')) {
-      respuesta = `Se han procesado ${reservas.length} reservas confirmadas en el sistema. Recuerda que solo los socios en estado ACTIVO pueden reservar cupos.`;
+      respuesta = `Hay ${reservas.length} reservas confirmadas en PostgreSQL. Solo los socios con pago aprobado y estado ACTIVO pueden reservar cupo.`;
     } else {
-      respuesta = `Resumen operativo de GymSystem:\n• Socios activos: ${activos} de ${socios.length}\n• Clases con cupos libres: ${clasesConCupo.length}\n• Reservas confirmadas: ${reservas.length}\n\nPuedes preguntarme por disponibilidad de clases, estado de socios o historial de reservas.`;
+      respuesta =
+        `Resumen Ejecutivo GIOVA COACH:\n` +
+        `• Socios activos: ${activos} de ${socios.length}\n` +
+        `• Recaudación total: S/ ${totalRecaudado.toFixed(2)} (${pagos.length} pagos)\n` +
+        `• Clases con cupos libres: ${clasesConCupo.length}\n` +
+        `• Reservas confirmadas: ${reservas.length}\n\n` +
+        `Puedes pedirme reportes de ingresos, cupos disponibles, estado de socios o una rutina de entrenamiento.`;
     }
 
-    return { respuesta, motor: 'Motor Contextual GymSystem AI' };
+    return { respuesta, motor: 'Motor Analítico Contextual + PostgreSQL' };
   }
 }
