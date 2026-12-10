@@ -3,6 +3,7 @@
 -- ==========================================================
 
 -- Limpiar tablas si existen (en orden inverso por llaves foráneas)
+DROP TABLE IF EXISTS pagos CASCADE;
 DROP TABLE IF EXISTS reservas CASCADE;
 DROP TABLE IF EXISTS clases CASCADE;
 DROP TABLE IF EXISTS socios CASCADE;
@@ -49,11 +50,24 @@ CREATE TABLE reservas (
     clase_id INTEGER NOT NULL REFERENCES clases(id) ON DELETE CASCADE,
     estado VARCHAR(20) NOT NULL DEFAULT 'CONFIRMADA' CHECK (estado IN ('CONFIRMADA', 'CANCELADA')),
     fecha_reserva TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    -- Evita que un mismo socio reserve dos veces la misma clase activa
     CONSTRAINT uq_socio_clase UNIQUE (socio_id, clase_id)
+);
+
+-- 5. Tabla de Pagos y Facturación (ADR-004 Pasarela de Pagos)
+CREATE TABLE pagos (
+    id SERIAL PRIMARY KEY,
+    socio_id INTEGER NOT NULL REFERENCES socios(id) ON DELETE CASCADE,
+    membresia_id INTEGER NOT NULL REFERENCES membresias(id) ON DELETE RESTRICT,
+    monto DECIMAL(10, 2) NOT NULL CHECK (monto > 0),
+    metodo_pago VARCHAR(30) NOT NULL CHECK (metodo_pago IN ('TARJETA', 'YAPE_PLIN', 'EFECTIVO')),
+    referencia_pasarela VARCHAR(80) NOT NULL UNIQUE,
+    ultimos_digitos VARCHAR(4),
+    estado VARCHAR(20) NOT NULL DEFAULT 'APROBADO' CHECK (estado IN ('APROBADO', 'RECHAZADO')),
+    fecha_pago TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Índices para optimizar consultas frecuentes
 CREATE INDEX idx_socios_dni ON socios(dni);
 CREATE INDEX idx_reservas_socio ON reservas(socio_id);
 CREATE INDEX idx_reservas_clase ON reservas(clase_id);
+CREATE INDEX idx_pagos_socio ON pagos(socio_id);

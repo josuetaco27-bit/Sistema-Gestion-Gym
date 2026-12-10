@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import LoginPage from './pages/LoginPage';
 import SociosModule from './components/SociosModule';
 import ClasesReservasModule from './components/ClasesReservasModule';
+import PagosModule from './components/PagosModule';
 import AsistenteWidget from './components/AsistenteWidget';
 import { api } from './services/api';
 import './App.css';
@@ -22,27 +23,28 @@ export default function App() {
     totalReservas: 0,
   });
 
-  useEffect(() => {
+  const cargarKpis = useCallback(async () => {
     if (!user) return;
-    const cargarKpis = async () => {
-      try {
-        const [socios, clases, reservas] = await Promise.all([
-          api.getSocios(),
-          api.getClases(),
-          api.getReservas(),
-        ]);
-        setStats({
-          totalSocios: socios.length,
-          sociosActivos: socios.filter((s) => s.estado === 'ACTIVO').length,
-          totalClases: clases.length,
-          totalReservas: reservas.length,
-        });
-      } catch (_) {
-        // Silencioso si aún no cargan
-      }
-    };
+    try {
+      const [socios, clases, reservas] = await Promise.all([
+        api.getSocios(),
+        api.getClases(),
+        api.getReservas(),
+      ]);
+      setStats({
+        totalSocios: socios.length,
+        sociosActivos: socios.filter((s) => s.estado === 'ACTIVO').length,
+        totalClases: clases.length,
+        totalReservas: reservas.length,
+      });
+    } catch (_) {
+      // Silencioso si aún no cargan
+    }
+  }, [user]);
+
+  useEffect(() => {
     cargarKpis();
-  }, [user, tab]);
+  }, [cargarKpis, tab]);
 
   const handleLogout = () => {
     localStorage.removeItem('gymsystem_token');
@@ -97,6 +99,12 @@ export default function App() {
             >
               Clases y Reservas
             </button>
+            <button
+              className={tab === 'pagos' ? 'tab active' : 'tab'}
+              onClick={() => setTab('pagos')}
+            >
+              Pasarela de Pagos
+            </button>
           </nav>
         </div>
 
@@ -139,11 +147,9 @@ export default function App() {
       {rbacStatus && <div className="rbac-banner">{rbacStatus}</div>}
 
       <main className="main-content">
-        {tab === 'socios' ? (
-          <SociosModule rol={user.rol} />
-        ) : (
-          <ClasesReservasModule />
-        )}
+        {tab === 'socios' && <SociosModule rol={user.rol} />}
+        {tab === 'reservas' && <ClasesReservasModule />}
+        {tab === 'pagos' && <PagosModule onPagoExitoso={cargarKpis} />}
       </main>
 
       <AsistenteWidget />
