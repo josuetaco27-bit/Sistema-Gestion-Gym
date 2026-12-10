@@ -96,6 +96,21 @@ export const api = {
     return handleResponse(res);
   },
 
+  // Pasarela de Pagos (ADR-004 Patrón Adapter)
+  getPagos: async () => {
+    const res = await fetch(`${API_URL}/pagos`, { headers: getHeaders() });
+    const data = await handleResponse(res, []);
+    return Array.isArray(data) ? data : [];
+  },
+  procesarPago: async (pagoData) => {
+    const res = await fetch(`${API_URL}/pagos/procesar`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(pagoData),
+    });
+    return handleResponse(res);
+  },
+
   // Reporte Administrativo (Prueba RBAC)
   getReporteAdmin: async () => {
     const res = await fetch(`${API_URL}/admin/reporte`, { headers: getHeaders() });
